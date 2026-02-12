@@ -2,74 +2,281 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Kiro & Aman – GitHub Pages Test</title>
+  <title>Aman – Developer Landing Page</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
+    :root {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.15);
+      --accent-strong: #0ea5e9;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148,163,184,0.3);
+    }
+    * {
+      box-sizing: border-box;
+    }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       margin: 0;
-      padding: 0;
-      background: #020617;
-      color: #e5e7eb;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0b1120, #020617 55%);
+      color: var(--text);
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
+      padding: 24px;
     }
-    .card {
-      max-width: 640px;
-      padding: 32px 28px;
-      border-radius: 18px;
-      background: radial-gradient(circle at top, #1e293b, #020617);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    .shell {
+      width: 100%;
+      max-width: 1000px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top left, #111827, #020617 60%);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.85);
+      border: 1px solid var(--border);
+      overflow: hidden;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
+    .shell-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: linear-gradient(to right, #020617, #020617);
+      border-bottom: 1px solid rgba(15,23,42,0.9);
     }
-    h2 {
-      margin: 0 0 20px;
-      font-weight: 400;
-      font-size: 1rem;
-      color: #9ca3af;
+    .dots {
+      display: flex;
+      gap: 6px;
     }
-    p {
-      margin: 0 0 12px;
-      line-height: 1.6;
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f97373;
     }
-    code {
-      background: rgba(15,23,42,0.8);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.9rem;
+    .dot:nth-child(2) { background: #facc15; }
+    .dot:nth-child(3) { background: #4ade80; }
+    .shell-title {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
     .pill {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 14px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(59,130,246,0.15);
-      color: #93c5fd;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 24px 28px;
+    }
+    @media (max-width: 800px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+    .headline {
+      font-size: 1rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(2rem, 3.2vw, 2.6rem);
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.3);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      border: none;
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top left, var(--accent-strong), #0369a1);
+      color: white;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 35px rgba(56,189,248,0.45);
+    }
+    .btn-secondary {
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.6);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hint {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .side-card {
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top, #0f172a, #020617 65%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side-title {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .side-title span.icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56,189,248,0.18);
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .stat-row strong {
+      color: var(--text);
+    }
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .stack-item {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(51,65,85,0.9);
+      color: var(--muted);
+    }
+    .footer {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Hello from Kiro & Aman 👋</h1>
-    <h2>Deployed via GitHub Pages (NewTest)</h2>
-    <p>
-      This is a simple test site created from your server and pushed by Kiro.
-      You can edit <code>index.html</code> in the <code>NewTest</code> repo to
-      change this content.
-    </p>
-    <p>
-      Next steps: turn this into your portfolio, a project landing page,
-      or anything else you want.
-    </p>
-    <span class="pill">Repo: amanSHarsh / NewTest</span>
+  <div class="shell">
+    <div class="shell-header">
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="shell-title">amansharsh.dev • landing</div>
+      <div class="pill">Built with GitHub Pages</div>
+    </div>
+    <div class="content">
+      <section>
+        <div class="headline">Software Developer</div>
+        <h1>Hi, I'm Aman.</h1>
+        <p class="subtitle">
+          I enjoy building clean, fast, and practical web experiences.
+          This is a minimal landing page you can evolve into your full
+          portfolio or project showcase.
+        </p>
+        <div class="badges">
+          <span class="badge">Open to opportunities</span>
+          <span class="badge">JavaScript • Node.js</span>
+          <span class="badge">Learning every day</span>
+        </div>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="window.location.href='mailto:amansingh0550@gmail.com'">
+            <span>Contact me</span>
+            <span>→</span>
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'});">
+            View sample projects
+          </button>
+        </div>
+        <div class="hint">
+          Tip: edit <code>index.html</code> in the <code>NewTest</code> repo to add your
+          real projects, links, and experience.
+        </div>
+      </section>
+      <aside>
+        <div class="side-card" id="projects">
+          <div class="side-title">
+            <span class="icon">🛰️</span>
+            <span>Snapshot of what you could add here</span>
+          </div>
+          <div class="stat-row">
+            <span>Featured projects</span>
+            <strong>3 examples</strong>
+          </div>
+          <ul style="margin: 6px 0 0 0; padding-left: 18px; font-size: 0.82rem; color: var(--muted);">
+            <li>Job search assistant – track and prioritize applications.</li>
+            <li>Personal portfolio – highlight your best work & skills.</li>
+            <li>Automation scripts – save time on repetitive tasks.</li>
+          </ul>
+          <div class="stat-row" style="margin-top: 10px;">
+            <span>Current stack</span>
+            <strong>Web-focused</strong>
+          </div>
+          <div class="stack-list">
+            <span class="stack-item">HTML</span>
+            <span class="stack-item">CSS</span>
+            <span class="stack-item">JavaScript</span>
+            <span class="stack-item">Node.js</span>
+            <span class="stack-item">Git & GitHub</span>
+          </div>
+          <div class="footer">
+            Deployed from branch <code>landing-page</code>.
+          </div>
+        </div>
+      </aside>
+    </div>
   </div>
 </body>
 </html>
